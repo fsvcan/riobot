@@ -7,13 +7,12 @@ from datetime import datetime, time
 import pytz
 
 # ── Config ────────────────────────────────────────────────────────────────────
-with open("config.json") as f:
-    config = json.load(f)
+import os
 
-DISCORD_TOKEN   = config["discord_token"]
-LEADERBOARD_CHANNEL_ID = int(config["leaderboard_channel_id"])
-TOP_SCORE_ROLE_ID       = int(config.get("top_score_role_id", 0))  # optional
-REGION          = "eu"
+DISCORD_TOKEN          = os.environ.get("DISCORD_TOKEN", "")
+LEADERBOARD_CHANNEL_ID = int(os.environ.get("LEADERBOARD_CHANNEL_ID", 0))
+TOP_SCORE_ROLE_ID      = int(os.environ.get("TOP_SCORE_ROLE_ID", 0))
+REGION                 = "eu"
 
 # Weekly reset: Tuesday 08:00 UTC for EU
 RESET_DAY  = 1          # Tuesday (Monday=0)
